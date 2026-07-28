@@ -32,7 +32,7 @@
     
     .tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
-      flex: 1; min-width: 100px; padding: 10px 4px;
+      flex: 1; min-width: 90px; padding: 10px 4px;
       border: 1px solid var(--border); background: var(--card-bg);
       border-radius: 8px; font-weight: bold; cursor: pointer;
       font-size: 0.8rem; text-align: center; transition: all 0.2s;
@@ -96,9 +96,10 @@
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('list', event)">全38用語</button>
     <button class="tab-btn" onclick="switchTab('card', event)">暗記カード</button>
-    <button class="tab-btn" onclick="switchTab('formula', event)">数式＆超解説</button>
-    <button class="tab-btn" onclick="switchTab('drill', event)">実践ドリル(10問)</button>
-    <button class="tab-btn" onclick="switchTab('trap', event)">ひっかけ＆記述</button>
+    <button class="tab-btn" onclick="switchTab('formula', event)">数式超解説</button>
+    <button class="tab-btn" onclick="switchTab('drill-math', event)">🧮 計算(7問)</button>
+    <button class="tab-btn" onclick="switchTab('drill-word', event)">📖 語句(10問)</button>
+    <button class="tab-btn" onclick="switchTab('trap', event)">ひっかけ記述</button>
   </div>
 
   <!-- タブ1: 単語一覧 -->
@@ -146,214 +147,264 @@
       <div class="formula-box">Qd = Qs</div>
       <div class="easy-explain">💡 ひとことで言うと：「買いたい量」と「売りたい量」がピッタリ同じになる「平和な値段」を見つける式！</div>
       <p style="font-size: 0.85rem; margin: 4px 0;"><strong>アルファベットの意味：</strong><br>
-      • <code>Qd</code>（Demand）：買いたい量（需要量）<br>
-      • <code>Qs</code>（Supply）：売りたい量（供給量）<br>
-      • <code>P</code>（Price）：商品の値段（価格）</p>
+      • <code>Qd</code>：買いたい量（需要量）<br>
+      • <code>Qs</code>：売りたい量（供給量）<br>
+      • <code>P</code>：商品の値段（価格）</p>
       <p style="font-size: 0.85rem; margin-bottom: 0;"><strong>テストでの使いどころ：</strong><br>「均衡価格と均衡数量を求めなさい」と言われたら、まず『Qdの式 ＝ Qsの式』とおいて方程式を解けば勝ちです！</p>
     </div>
 
     <div class="formula-card">
-      <div class="section-title">2. 不足（超過需要）の計算</div>
-      <div class="formula-box">不足分 = Qd - Qs</div>
-      <div class="easy-explain">💡 ひとことで言うと：政府が「これ以上高く売っちゃダメ！」と安い価格（上限）を決めたとき、何個商品が足りなくなるかを計算する式！</div>
-      <p style="font-size: 0.85rem; margin-bottom: 0;"><strong>テストでの使いどころ：</strong><br>「政府が P = 10 に制限したときの不足を求めよ」と言われたら、P = 10 を Qd と Qs にそれぞれ代入して、出てきた数字を『引き算（Qd - Qs）』するだけです！</p>
+      <div class="section-title">2. 不足（超過需要）・余剰（超過供給）の計算</div>
+      <div class="formula-box">不足分 = Qd - Qs ／ 余剰分 = Qs - Qd</div>
+      <div class="easy-explain">💡 ひとことで言うと：政府が価格を指定したときに、何個商品が「足りない」か「売れ残った」かを求める式！</div>
     </div>
 
     <div class="formula-card">
       <div class="section-title">3. 総費用（TC）</div>
       <div class="formula-box">TC = FC + VC</div>
-      <div class="easy-explain">💡 ひとことで言うと：商売にかかる「全体の費用」＝「作らなくても毎月払う家賃（固定費）」＋「作れば作るほどかかる材料費（可変費）」！</div>
-      <p style="font-size: 0.85rem; margin: 4px 0;"><strong>アルファベットの意味：</strong><br>
-      • <code>TC</code>（Total Cost）：総費用（全体の費用）<br>
-      • <code>FC</code>（Fixed Cost）：固定費（生産量0でもかかるお金）<br>
-      • <code>VC</code>（Variable Cost）：可変費（個数に応じて増えるお金）</p>
+      <div class="easy-explain">💡 ひとことで言うと：全体の費用 ＝ 家賃などの固定費（FC） ＋ 材料費などの可変費（VC）！</div>
     </div>
 
     <div class="formula-card">
       <div class="section-title">4. 完全競争企業の利潤最大化条件</div>
       <div class="formula-box">P = MC</div>
-      <div class="easy-explain">💡 ひとことで言うと：「売れる値段（P）」と「あと1個作るのに追加でかかるお金（MC）」が同じになるまで作ると、一番儲かる（利潤が最大になる）というルール！</div>
-      <p style="font-size: 0.85rem; margin-bottom: 0;"><strong>テストでの使いどころ：</strong><br>「利潤を最大にする生産量Qを求めなさい」と言われたら、問題文の P の数字と MC の式をイコールで結んで Q について解きます。</p>
+      <div class="easy-explain">💡 ひとことで言うと：「売れる値段（P）」と「あと1個作るのに追加でかかるお金（MC）」が同じになる場所が一番儲かる！</div>
     </div>
 
     <div class="formula-card">
       <div class="section-title">5. 生産関数</div>
       <div class="formula-box">Q = F(L, K)</div>
-      <div class="easy-explain">💡 ひとことで言うと：「何人のバイト（L）」と「何台の機械（K）」を使ったら、「何個の製品（Q）」が作れるかという工場のレシピの式！</div>
-      <p style="font-size: 0.85rem; margin-bottom: 0;"><strong>テストでの使いどころ：</strong><br>穴埋め問題で「投入（L, K）と産出（Q）の関係を表す式」と出たら、迷わず「生産関数」を選んでください。</p>
+      <div class="easy-explain">💡 ひとことで言うと：「労働者（L）」と「設備（K）」という投入から「製品（Q）」ができる関係！</div>
     </div>
   </div>
 
-  <!-- タブ4: 実践演習ドリル -->
-  <div id="tab-drill" class="tab-content">
-    <h2 style="font-size: 1.1rem; color: var(--primary);">📝 知識＆計算の特訓ドリル (全10問)</h2>
+  <!-- タブ4: 【分離枠】計算ドリル -->
+  <div id="tab-drill-math" class="tab-content">
+    <h2 style="font-size: 1.1rem; color: var(--primary);">🧮 計算演習ドリル枠 (全7問)</h2>
 
     <!-- 計算問1 -->
     <div class="drill-card">
-      <span class="drill-tag tag-math">計算問題</span>
-      <div class="drill-q">問1. 需要式 Qd = 100 - 3P、供給式 Qs = 20 + 2P のとき、市場の均衡価格（P）と均衡数量（Q）を計算しなさい。</div>
-      <button class="drill-btn" onclick="toggleDrill('d1')">超ていねいな解説・解答を見る</button>
-      <div class="drill-ans" id="d1">
-        <strong>【答え】 均衡価格 P = 16 、均衡数量 Q = 52</strong><br><br>
-        <strong>手取り足取り解説：</strong>
+      <span class="drill-tag tag-math">計算問1（基本の市場均衡）</span>
+      <div class="drill-q">需要式 Qd = 120 - 4P、供給式 Qs = 20 + 6P のとき、市場の均衡価格（P）と均衡数量（Q）を求めなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('m1')">ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="m1">
+        <strong>【答え】 均衡価格 P = 10 、均衡数量 Q = 80</strong><br><br>
+        <strong>解説：</strong>
         <div class="step-box">
-          <strong>ステップ1：2つの式をイコールで結ぶ（Qd = Qs）</strong><br>
-          買いたい量と売りたい量が一緒になる場所を探すので：<br>
-          <code>100 - 3P = 20 + 2P</code>
-        </div>
-        <div class="step-box">
-          <strong>ステップ2：P を右側に、数字を左側に引越し（移項）させる</strong><br>
-          ・左にある <code>-3P</code> を右へ移動 ➔ 符号が変わって <code>+3P</code> になる！（右側は 2P + 3P = 5P）<br>
-          ・右にある <code>+20</code> を左へ移動 ➔ 符号が変わって <code>-20</code> になる！（左側は 100 - 20 = 80）<br>
-          式を整えると： <code>80 = 5P</code>
-        </div>
-        <div class="step-box">
-          <strong>ステップ3：割算して P（価格）を出す</strong><br>
-          5P = 80 なので、両方を 5 で割ると：<br>
-          <code>P = 80 ÷ 5 = 16</code> （これで均衡価格 16 が完成！）
-        </div>
-        <div class="step-box">
-          <strong>ステップ4：求めた P = 16 を元の需要式に代入して Q（数量）を出す</strong><br>
-          Qd = 100 - 3P だから、P に 16 を入れると：<br>
-          <code>Q = 100 - (3 × 16) = 100 - 48 = 52</code> （均衡数量は 52！）
+          1. <code>120 - 4P = 20 + 6P</code> とおいてイコールで結ぶ。<br>
+          2. -4P を右へ移項（+4P）、20 を左へ移項（-20） ➔ <code>100 = 10P</code><br>
+          3. 両辺を 10 で割る ➔ <code>P = 10</code>（均衡価格）<br>
+          4. Qd = 120 - (4 × 10) = 120 - 40 = <code>80</code>（均衡数量）
         </div>
       </div>
     </div>
 
     <!-- 計算問2 -->
     <div class="drill-card">
-      <span class="drill-tag tag-math">計算問題</span>
-      <div class="drill-q">問2. 上の問1の市場で、政府が価格上限を P = 10 に設定した。このとき市場で発生する「不足（超過需要）」の大きさを求めなさい。</div>
-      <button class="drill-btn" onclick="toggleDrill('d2')">超ていねいな解説・解答を見る</button>
-      <div class="drill-ans" id="d2">
-        <strong>【答え】 不足の大きさ = 30</strong><br><br>
-        <strong>手取り足取り解説：</strong>
+      <span class="drill-tag tag-math">計算問2（価格上限と不足）</span>
+      <div class="drill-q">問1と同じ市場（Qd = 120 - 4P, Qs = 20 + 6P）において、政府が価格上限を P = 5 に設定した。発生する「不足」の大きさを求めなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('m2')">ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="m2">
+        <strong>【答え】 不足の大きさ = 50</strong><br><br>
+        <strong>解説：</strong>
         <div class="step-box">
-          <strong>ステップ1：P = 10 をそのまま代入する</strong><br>
-          ・買いたい量： Qd = 100 - (3 × 10) = 100 - 30 = <strong>70個</strong><br>
-          ・売りたい量： Qs = 20 + (2 × 10) = 20 + 20 = <strong>40個</strong>
-        </div>
-        <div class="step-box">
-          <strong>ステップ2：引き算して「足りない量」を計算する</strong><br>
-          70個買いたい人がいるのに、お店には40個しかありません。<br>
-          不足の大きさ ＝ 70 - 40 ＝ <strong>30個不足！</strong>
+          1. P = 5 をそれぞれ代入する：<br>
+          ・買いたい量 Qd = 120 - (4 × 5) = 120 - 20 = <code>100</code><br>
+          ・売りたい量 Qs = 20 + (6 × 5) = 20 + 30 = <code>50</code><br>
+          2. 不足の大きさ ＝ Qd - Qs ＝ 100 - 50 ＝ <code>50</code>
         </div>
       </div>
     </div>
 
     <!-- 計算問3 -->
     <div class="drill-card">
-      <span class="drill-tag tag-math">計算問題</span>
-      <div class="drill-q">問3. 完全競争市場において、市場価格が P = 25、ある企業の限界費用が MC = 5Q + 5 である。この企業が一番儲かる（利潤最大）生産量 Q を求めなさい。</div>
-      <button class="drill-btn" onclick="toggleDrill('d3')">超ていねいな解説・解答を見る</button>
-      <div class="drill-ans" id="d3">
-        <strong>【答え】 生産量 Q = 4</strong><br><br>
-        <strong>手取り足取り解説：</strong>
+      <span class="drill-tag tag-math">計算問3（価格下限と余剰）</span>
+      <div class="drill-q">需要式 Qd = 90 - 3P、供給式 Qs = 10 + 2P の市場において、政府が価格下限を P = 20（最低保証価格）に設定した。発生する「余剰（売れ残り）」の大きさを求めなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('m3')">ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="m3">
+        <strong>【答え】 余剰の大きさ = 20</strong><br><br>
+        <strong>解説：</strong>
         <div class="step-box">
-          <strong>ステップ1：完全競争の最大ルール「P = MC」に数字を入れる</strong><br>
-          <code>25 = 5Q + 5</code>
-        </div>
-        <div class="step-box">
-          <strong>ステップ2：+5 を左側に移動（引き算にする）</strong><br>
-          25 - 5 = 5Q ➔ <code>20 = 5Q</code>
-        </div>
-        <div class="step-box">
-          <strong>ステップ3：5 で割る</strong><br>
-          <code>Q = 20 ÷ 5 = 4</code> （答え：4個作るのが一番儲かる！）
+          1. P = 20 をそれぞれ代入する：<br>
+          ・買いたい量 Qd = 90 - (3 × 20) = 90 - 60 = <code>30</code><br>
+          ・売りたい量 Qs = 10 + (2 × 20) = 10 + 40 = <code>50</code><br>
+          2. 余剰（売れ残り）＝ Qs - Qd ＝ 50 - 30 ＝ <code>20</code>
         </div>
       </div>
     </div>
 
     <!-- 計算問4 -->
     <div class="drill-card">
-      <span class="drill-tag tag-math">計算問題</span>
-      <div class="drill-q">問4. 工場の固定費（FC）が 200、可変費（VC）が 350 である時の総費用（TC）を計算しなさい。</div>
-      <button class="drill-btn" onclick="toggleDrill('d4')">超ていねいな解説・解答を見る</button>
-      <div class="drill-ans" id="d4">
-        <strong>【答え】 総費用 TC = 550</strong><br><br>
-        <strong>解説：</strong><br>
-        総費用 TC ＝ 固定費 FC ＋ 可変費 VC なので、そのまま足すだけ！<br>
-        <code>TC = 200 + 350 = 550</code>
+      <span class="drill-tag tag-math">計算问4（利潤最大化 P = MC）</span>
+      <div class="drill-q">完全競争市場で市場価格が P = 50、ある企業の限界費用が MC = 6Q + 8 である。利潤を最大化する生産量 Q を求めなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('m4')">ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="m4">
+        <strong>【答え】 生産量 Q = 7</strong><br><br>
+        <strong>解説：</strong>
+        <div class="step-box">
+          1. 完全競争の条件 P = MC より： <code>50 = 6Q + 8</code><br>
+          2. +8 を左へ移項 ➔ 50 - 8 = 6Q ➔ <code>42 = 6Q</code><br>
+          3. 両辺を 6 で割る ➔ <code>Q = 7</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- 計算問5 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-math">計算問5（費用計算 TC = FC + VC）</span>
+      <div class="drill-q">工場の固定費 FC = 300、可変費 VC = 450 であるときの総費用 TC を求めなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('m5')">ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="m5">
+        <strong>【答え】 総費用 TC = 750</strong><br><br>
+        <strong>解説：</strong> TC = FC + VC より、300 + 450 = <code>750</code>。
+      </div>
+    </div>
+
+    <!-- 計算問6 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-math">計算問6（消費者余剰の面積計算）</span>
+      <div class="drill-q">需要曲線が P = 100 - 2Q で表される市場がある。市場価格が P = 60 のときの「消費者余剰（三角形の面積）」を計算しなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('m6')">ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="m6">
+        <strong>【答え】 消費者余剰 = 400</strong><br><br>
+        <strong>解説：</strong>
+        <div class="step-box">
+          1. 価格 P = 60 のとき数量 Q を出す： 60 = 100 - 2Q ➔ 2Q = 40 ➔ <code>Q = 20</code>（底辺＝20）<br>
+          2. 需要曲線の縦軸切片（Q=0のときのP）＝ <code>100</code><br>
+          3. 三角形の高さ ＝ 100 - 60 ＝ <code>40</code><br>
+          4. 面積 ＝ 1/2 × 底辺(20) × 高さ(40) ＝ <code>400</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- 計算問7 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-math">計算問7（限界費用と利潤）</span>
+      <div class="drill-q">市場価格 P = 30、限界費用 MC = 2Q + 10 のとき、利潤最大化生産量 Q を求めなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('m7')">ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="m7">
+        <strong>【答え】 Q = 10</strong><br><br>
+        <strong>解説：</strong> P = MC より、30 = 2Q + 10 ➔ 20 = 2Q ➔ <code>Q = 10</code>。
+      </div>
+    </div>
+  </div>
+
+  <!-- タブ5: 【分離枠】語句ドリル -->
+  <div id="tab-drill-word" class="tab-content">
+    <h2 style="font-size: 1.1rem; color: var(--accent);">📖 語句・概念演習ドリル枠 (全10問)</h2>
+
+    <!-- 語句問1 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句問1（概念）</span>
+      <div class="drill-q">問1. 経済学における「限界（Marginal）」という言葉の正確な意味を選択肢から選びなさい。<br>（A: 限界でこれ以上作れない限界点 / B: あと1単位追加したときの変化量）</div>
+      <button class="drill-btn" onclick="toggleDrill('w1')">正解・解説を見る</button>
+      <div class="drill-ans" id="w1">
+        <strong>【答え】 B: あと1単位追加したときの変化量</strong><br>
+        日常会話の「もう限界だ」ではなく、「＋1個作った時の増分（費用や満足度）」を意味します。
+      </div>
+    </div>
+
+    <!-- 語句問2 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句問2（ひっかけ正誤）</span>
+      <div class="drill-q">問2. 【正誤】「消費者の所得が増えたことで、旅行の需要が増えた現象は『需要量の変化』と呼ばれる。」この記述は正しいか？</div>
+      <button class="drill-btn" onclick="toggleDrill('w2')">正解・解説を見る</button>
+      <div class="drill-ans" id="w2">
+        <strong>【答え】 誤り（×） 正しくは『需要の変化』</strong><br>
+        価格の変化による移動は「需要量の変化」。所得や好みの変化による曲線のシフトは「需要の変化」です。
+      </div>
+    </div>
+
+    <!-- 語句問3 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句問3（契約の前と後）</span>
+      <div class="drill-q">問3. 中古車取引で買い手が事故歴を知らず、品質の悪い車ばかり残る現象は「逆選択」か「モラルハザード」か？</div>
+      <button class="drill-btn" onclick="toggleDrill('w3')">正解・解説を見る</button>
+      <div class="drill-ans" id="w3">
+        <strong>【答え】 逆選択</strong><br>
+        契約『前』のタイプ隠れは**逆選択**。契約『後』の油断や手抜きは**モラルハザード**です。
+      </div>
+    </div>
+
+    <!-- 語句問4 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句問4（公共財の性質）</span>
+      <div class="drill-q">問4. 公園や街灯のように「誰かが利用しても他の人の利用分が減らない性質」を何というか？<br>（A: 非競合性 / B: 非排他性）</div>
+      <button class="drill-btn" onclick="toggleDrill('w4')">正解・解説を見る</button>
+      <div class="drill-ans" id="w4">
+        <strong>【答え】 A: 非競合性</strong><br>
+        奪い合いにならないのが「非競合性」。対価を払わない人を排除できないのが「非排他性」です。
       </div>
     </div>
 
     <!-- 語句問5 -->
     <div class="drill-card">
-      <span class="drill-tag tag-word">語句・概念問題</span>
-      <div class="drill-q">問5. 経済学で「限界効用」や「限界費用」のように使われる『限界（Marginal）』という言葉は、本来どういう意味か説明しなさい。</div>
-      <button class="drill-btn" onclick="toggleDrill('d5')">解説・解答を見る</button>
-      <div class="drill-ans" id="d5">
-        <strong>【答え】 「あと1単位（1個）追加したときの変化量」という意味</strong><br><br>
-        <strong>ポイント：</strong> 日常会話の「もうギリギリで限界だ！」という意味ではありません！<br>
-        • <strong>限界効用</strong>：ジュースを「あと1本」追加で飲んだ時に増える満足度<br>
-        • <strong>限界費用</strong>：商品を「あと1個」追加で作った時にかかるお金
+      <span class="drill-tag tag-word">語句問5（外部性）</span>
+      <div class="drill-q">問5. 工場の煙など害を与える「負の外部性」がある場合、市場に放置しておくと生産量はどうなるか？<br>（A: 過大供給 / B: 過小供給）</div>
+      <button class="drill-btn" onclick="toggleDrill('w5')">正解・解説を見る</button>
+      <div class="drill-ans" id="w5">
+        <strong>【答え】 A: 過大供給（作りすぎ）</strong><br>
+        迷惑費用を無視して自分たちの利潤だけで作ってしまうため、社会的適正量よりも「作りすぎ」になります。
       </div>
     </div>
 
     <!-- 語句問6 -->
     <div class="drill-card">
-      <span class="drill-tag tag-word">語句・概念問題</span>
-      <div class="drill-q">問6. 【ひっかけ正誤】「個人の所得（お給料）が増えたことで、旅行の需要が増えた現象は『需要量の変化』と呼ばれる。」この文章は正しいか？</div>
-      <button class="drill-btn" onclick="toggleDrill('d6')">解説・解答を見る</button>
-      <div class="drill-ans" id="d6">
-        <strong>【答え】 誤り（×） 正しくは『需要の変化』</strong><br><br>
-        <strong>ひっかけ解説：</strong><br>
-        • <strong>需要量の変化</strong>：その商品自体の「値段」が変わった時（曲線上の点移動）<br>
-        • <strong>需要の変化</strong>：お給料や好みなど「値段以外の理由」で変わった時（曲線自体のシフト）<br>
-        今回は「お給料（所得）の変化」なので、需要の変化（シフト）が正解です！
+      <span class="drill-tag tag-word">語句問6（市場構造）</span>
+      <div class="drill-q">問6. 完全競争市場における企業のように、自ら価格を決められず市場価格に従う主体を何というか？</div>
+      <button class="drill-btn" onclick="toggleDrill('w6')">正解・解説を見る</button>
+      <div class="drill-ans" id="w6">
+        <strong>【答え】 価格受容者（プライステーカー）</strong><br>
+        独占企業とは異なり、完全競争企業は価格受容者として行動します。
       </div>
     </div>
 
     <!-- 語句問7 -->
     <div class="drill-card">
-      <span class="drill-tag tag-word">語句・概念問題</span>
-      <div class="drill-q">問7. 【選択問題】中古車売買において、売り手だけが欠陥を知っており、買ってみたら欠陥車ばかりだったというように『契約前に相手のタイプが隠れていること』を何というか？<br>（A: モラルハザード / B: 逆選択）</div>
-      <button class="drill-btn" onclick="toggleDrill('d7')">解説・解答を見る</button>
-      <div class="drill-ans" id="d7">
-        <strong>【答え】 B: 逆選択</strong><br><br>
-        <strong>見分け方のコツ：</strong><br>
-        • 契約『前』のタイプ隠れ（中古車や保険加入前） ➔ <strong>逆選択</strong><br>
-        • 契約『後』の行動隠れ・手抜き（保険に入ったから運転が荒くなる） ➔ <strong>モラルハザード</strong>
+      <span class="drill-tag tag-word">語句問7（消費者理論）</span>
+      <div class="drill-q">問7. 価格下落時に「安くなった財に買い替える効果」を（①）、「実質的なお小遣いが増えたと感じて変化する効果」を（②）という。</div>
+      <button class="drill-btn" onclick="toggleDrill('w7')">正解・解説を見る</button>
+      <div class="drill-ans" id="w7">
+        <strong>【答え】 ① 代替効果 、② 所得効果</strong><br>
+        価格変化の需要への影響をこの2つに分解することを「スルツキー分解」と呼びます。
       </div>
     </div>
 
     <!-- 語句問8 -->
     <div class="drill-card">
-      <span class="drill-tag tag-word">語句・概念問題</span>
-      <div class="drill-q">問8. 【選択問題】公園や道路のように「誰かが利用しても他の人の利用分が減らない性質」を何というか？<br>（A: 非競合性 / B: 非排他性）</div>
-      <button class="drill-btn" onclick="toggleDrill('d8')">解説・解答を見る</button>
-      <div class="drill-ans" id="d8">
-        <strong>【答え】 A: 非競合性</strong><br><br>
-        <strong>見分け方のコツ：</strong><br>
-        • 奪い合いにならない（自分が使っても減らない） ➔ <strong>非競合性</strong><br>
-        • お金を払わないタダ乗り（フリーライダー）を排除できない ➔ <strong>非排他性</strong>
+      <span class="drill-tag tag-word">語句問8（無差別曲線）</span>
+      <div class="drill-q">問8. 2つの財の組み合わせにおいて「同じ満足度（効用）」を与える点を結んだ曲線を何というか？</div>
+      <button class="drill-btn" onclick="toggleDrill('w8')">正解・解説を見る</button>
+      <div class="drill-ans" id="w8">
+        <strong>【答え】 無差別曲線</strong><br>
+        原点に対して凸な形をした右下がりの曲線です。
       </div>
     </div>
 
     <!-- 語句問9 -->
     <div class="drill-card">
-      <span class="drill-tag tag-word">語句・概念問題</span>
-      <div class="drill-q">問9. 工場の煙など、市場取引を通さずに第三者に迷惑や損害を与える現象（負の外部性）が発生したとき、市場に任せておくと生産量はどうなってしまうか？</div>
-      <button class="drill-btn" onclick="toggleDrill('d9')">解説・解答を見る</button>
-      <div class="drill-ans" id="d9">
-        <strong>【答え】 過大供給（作りすぎ）になる</strong><br><br>
-        <strong>解説：</strong> 企業は近隣住民の迷惑費用（社会的費用）を無視して自分たちの儲けだけで作ってしまうため、社会にとって適切な量よりも「作りすぎ」の状態になってしまいます。
+      <span class="drill-tag tag-word">語句問9（市場構造の比較）</span>
+      <div class="drill-q">問9. 独占市場が完全競争市場と比べて社会的に望ましくないとされる理由として、適切なものを選びなさい。<br>（A: 価格が高く生産量が少なくなり死荷重が生じる / B: 企業が乱立して混乱が生じる）</div>
+      <button class="drill-btn" onclick="toggleDrill('w9')">正解・解説を見る</button>
+      <div class="drill-ans" id="w9">
+        <strong>【答え】 A: 価格が高く生産量が少なくなり死荷重が生じる</strong><br>
+        取引量が減ることで、本来得られるはずだった社会的便益が失われます（死荷重）。
       </div>
     </div>
 
     <!-- 語句問10 -->
     <div class="drill-card">
-      <span class="drill-tag tag-word">語句・概念問題</span>
-      <div class="drill-q">問10. 【記述対策】完全競争市場の企業は自ら価格を決めることができず、市場で決まった価格を受け入れるしかない。このような市場の主体を何と呼ぶか？</div>
-      <button class="drill-btn" onclick="toggleDrill('d10')">解説・解答を見る</button>
-      <div class="drill-ans" id="d10">
-        <strong>【答え】 価格受容者（またはプライステーカー）</strong><br><br>
-        <strong>解説：</strong> 穴埋め問題で「価格を所与とする」「自ら価格を設定できない」というキーワードが出たら、この「価格受容者」を書けば満点です。
+      <span class="drill-tag tag-word">語句問10（フリーライダー）</span>
+      <div class="drill-q">問10. 公共財のように非排他性がある財において、対価を支払わずに利益だけを享受する利用者を何というか？</div>
+      <button class="drill-btn" onclick="toggleDrill('w10')">正解・解説を見る</button>
+      <div class="drill-ans" id="w10">
+        <strong>【答え】 フリーライダー（タダ乗り者）</strong><br>
+        フリーライダーが存在するため、民間市場では公共財が過小供給になります。
       </div>
     </div>
   </div>
 
-  <!-- タブ5: ひっかけ＆記述テンプレート -->
+  <!-- タブ6: ひっかけ＆記述テンプレート -->
   <div id="tab-trap" class="tab-content">
     <h2 style="font-size: 1.1rem; color: var(--danger);">⚠️ テストで狙われる！すり替えひっかけパターン</h2>
     
