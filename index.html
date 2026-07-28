@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ミクロ経済学基礎 完全攻略アプリ</title>
+  <title>ミクロ経済学基礎 満点攻略ナビ</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -12,7 +12,12 @@
       --card-bg: #ffffff;
       --text: #1e293b;
       --border: #cbd5e1;
-      --accent: #f59e0b;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -22,153 +27,78 @@
       padding: 16px;
       line-height: 1.5;
     }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    h1 {
-      font-size: 1.4rem;
-      text-align: center;
-      color: var(--primary);
-      margin-bottom: 16px;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; text-align: center; color: var(--primary); margin-bottom: 16px; }
+    
+    .tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
-      flex: 1;
-      padding: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: background 0.2s;
+      flex: 1; min-width: 100px; padding: 10px 4px;
+      border: 1px solid var(--border); background: var(--card-bg);
+      border-radius: 8px; font-weight: bold; cursor: pointer;
+      font-size: 0.8rem; text-align: center; transition: all 0.2s;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
+    .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
     
-    /* 検索バー */
     .search-box {
-      width: 100%;
-      padding: 12px;
-      box-sizing: border-box;
-      border: 2px solid var(--primary);
-      border-radius: 8px;
-      font-size: 1rem;
-      margin-bottom: 16px;
-      outline: none;
+      width: 100%; padding: 12px; box-sizing: border-box;
+      border: 2px solid var(--primary); border-radius: 8px;
+      font-size: 1rem; margin-bottom: 16px; outline: none;
     }
 
-    /* テーブルスタイル */
-    .table-container {
-      overflow-x: auto;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--card-bg);
-      min-width: 600px;
-    }
-    th, td {
-      padding: 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
-    }
-    th {
-      background: #e2e8f0;
-      color: #334155;
-      font-weight: bold;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 6px;
-      background: #dbeafe;
-      color: var(--primary);
-      border-radius: 4px;
-      font-weight: bold;
-      font-size: 0.75rem;
-      margin-top: 4px;
-    }
-    .keyword-highlight {
-      color: #d97706;
-      font-weight: bold;
-      background: #fef3c7;
-      padding: 2px 4px;
-      border-radius: 4px;
-    }
+    .table-container { overflow-x: auto; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    table { width: 100%; border-collapse: collapse; background: var(--card-bg); min-width: 600px; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    th { background: #e2e8f0; color: #334155; font-weight: bold; }
+    
+    .badge { display: inline-block; padding: 2px 6px; background: #dbeafe; color: var(--primary); border-radius: 4px; font-weight: bold; font-size: 0.75rem; margin-top: 4px; }
+    .keyword-highlight { color: var(--accent); font-weight: bold; background: var(--accent-bg); padding: 2px 4px; border-radius: 4px; }
 
-    /* 暗記カードスタイル */
-    .card-container {
-      perspective: 1000px;
-      margin-bottom: 16px;
-    }
+    .card-container { perspective: 1000px; margin-bottom: 16px; }
     .flashcard {
-      background: var(--card-bg);
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      padding: 30px 20px;
-      text-align: center;
-      cursor: pointer;
-      min-height: 180px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-      transition: transform 0.1s;
+      background: var(--card-bg); border: 2px solid var(--primary);
+      border-radius: 12px; padding: 30px 20px; text-align: center;
+      cursor: pointer; min-height: 180px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
     }
-    .flashcard:active { transform: scale(0.99); }
     .card-label { font-size: 0.85rem; color: #64748b; margin-bottom: 12px; }
-    .card-keyword { font-size: 1.2rem; font-weight: bold; color: #d97706; background: #fef3c7; padding: 6px 12px; border-radius: 6px; display: inline-block; }
+    .card-keyword { font-size: 1.1rem; font-weight: bold; color: var(--accent); background: var(--accent-bg); padding: 6px 12px; border-radius: 6px; }
     .card-ans { display: none; margin-top: 16px; }
-    .card-term { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-bottom: 8px; }
-    .card-meaning { font-size: 0.95rem; color: #334155; }
+    .card-term { font-size: 1.4rem; font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+    .card-meaning { font-size: 0.9rem; color: #334155; }
     
     .nav-btns { display: flex; gap: 10px; }
-    .nav-btn {
-      flex: 1;
-      padding: 12px;
-      background: #64748b;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 1rem;
-    }
+    .nav-btn { flex: 1; padding: 12px; background: #64748b; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; }
 
-    /* 記述・計算 */
-    .section-card {
-      background: var(--card-bg);
-      padding: 16px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-    }
-    .section-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+    .section-card { background: var(--card-bg); padding: 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--border); }
+    .section-title { font-weight: bold; color: var(--primary); font-size: 1rem; margin-bottom: 8px; }
+    
+    .formula-card { background: #ffffff; border: 2px solid var(--primary); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .formula-box { background: #f1f5f9; padding: 10px; border-left: 5px solid var(--primary); font-family: monospace, sans-serif; font-size: 1.2rem; font-weight: bold; margin: 8px 0; color: #0f172a; }
+    .easy-explain { background: #eff6ff; padding: 10px; border-radius: 6px; color: #1e40af; font-size: 0.88rem; font-weight: bold; margin-bottom: 8px; }
+
+    .drill-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .drill-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-bottom: 6px; }
+    .tag-math { background: #e0e7ff; color: #3730a3; }
+    .tag-word { background: #fef3c7; color: #92400e; }
+    .drill-q { font-weight: bold; font-size: 0.92rem; margin-bottom: 8px; line-height: 1.5; }
+    .drill-btn { background: var(--primary); color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 6px; font-size: 0.85rem; }
+    .drill-ans { display: none; margin-top: 12px; padding: 14px; background: var(--success-bg); border: 1px solid #bbf7d0; border-radius: 8px; font-size: 0.88rem; line-height: 1.7; color: #14532d; }
+    .step-box { background: #ffffff; padding: 10px; border-radius: 6px; margin: 6px 0; border: 1px solid #cbd5e1; }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <h1>📘 ミクロ経済学基礎 試験対策ナビ（全38用語）</h1>
+  <h1>📘 ミクロ経済学基礎 満点攻略ナビ</h1>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('list', event)">全単語・合図一覧</button>
+    <button class="tab-btn active" onclick="switchTab('list', event)">全38用語</button>
     <button class="tab-btn" onclick="switchTab('card', event)">暗記カード</button>
-    <button class="tab-btn" onclick="switchTab('text', event)">記述・計算対策</button>
+    <button class="tab-btn" onclick="switchTab('formula', event)">数式＆超解説</button>
+    <button class="tab-btn" onclick="switchTab('drill', event)">実践ドリル(10問)</button>
+    <button class="tab-btn" onclick="switchTab('trap', event)">ひっかけ＆記述</button>
   </div>
 
   <!-- タブ1: 単語一覧 -->
@@ -207,29 +137,254 @@
     </div>
   </div>
 
-  <!-- タブ3: 記述・計算 -->
-  <div id="tab-text" class="tab-content">
-    <div class="section-card">
-      <div class="section-title">✍️ 記述の型1：完全競争と独占（対比）</div>
-      <p style="font-size: 0.9rem; line-height: 1.6;">完全競争では、企業は価格受容者として行動するため、価格は低く、生産量は多くなりやすい。一方、独占では1社が価格に影響を与えられるため、価格は高く、生産量は少なくなりやすい。その結果、独占では取引量が減り、死荷重が発生することがある。</p>
+  <!-- タブ3: 数式＆超入門解説 -->
+  <div id="tab-formula" class="tab-content">
+    <h2 style="font-size: 1.1rem; color: var(--primary);">📐 知識ゼロからわかる！全5大数式解説</h2>
+    
+    <div class="formula-card">
+      <div class="section-title">1. 市場均衡条件（計算問題のスタート地点）</div>
+      <div class="formula-box">Qd = Qs</div>
+      <div class="easy-explain">💡 ひとことで言うと：「買いたい量」と「売りたい量」がピッタリ同じになる「平和な値段」を見つける式！</div>
+      <p style="font-size: 0.85rem; margin: 4px 0;"><strong>アルファベットの意味：</strong><br>
+      • <code>Qd</code>（Demand）：買いたい量（需要量）<br>
+      • <code>Qs</code>（Supply）：売りたい量（供給量）<br>
+      • <code>P</code>（Price）：商品の値段（価格）</p>
+      <p style="font-size: 0.85rem; margin-bottom: 0;"><strong>テストでの使いどころ：</strong><br>「均衡価格と均衡数量を求めなさい」と言われたら、まず『Qdの式 ＝ Qsの式』とおいて方程式を解けば勝ちです！</p>
     </div>
-    <div class="section-card">
-      <div class="section-title">✍️ 記述の型2：市場の失敗（外部性）</div>
-      <p style="font-size: 0.9rem; line-height: 1.6;">市場の失敗とは、市場に任せるだけでは効率的な資源配分が実現しない状態である。例として外部性では、工場の排煙のように第三者への損害が価格に反映されない場合がある。そのため、企業が社会的費用を十分に考慮せず、生産量が多すぎる状態が生じる。</p>
+
+    <div class="formula-card">
+      <div class="section-title">2. 不足（超過需要）の計算</div>
+      <div class="formula-box">不足分 = Qd - Qs</div>
+      <div class="easy-explain">💡 ひとことで言うと：政府が「これ以上高く売っちゃダメ！」と安い価格（上限）を決めたとき、何個商品が足りなくなるかを計算する式！</div>
+      <p style="font-size: 0.85rem; margin-bottom: 0;"><strong>テストでの使いどころ：</strong><br>「政府が P = 10 に制限したときの不足を求めよ」と言われたら、P = 10 を Qd と Qs にそれぞれ代入して、出てきた数字を『引き算（Qd - Qs）』するだけです！</p>
     </div>
+
+    <div class="formula-card">
+      <div class="section-title">3. 総費用（TC）</div>
+      <div class="formula-box">TC = FC + VC</div>
+      <div class="easy-explain">💡 ひとことで言うと：商売にかかる「全体の費用」＝「作らなくても毎月払う家賃（固定費）」＋「作れば作るほどかかる材料費（可変費）」！</div>
+      <p style="font-size: 0.85rem; margin: 4px 0;"><strong>アルファベットの意味：</strong><br>
+      • <code>TC</code>（Total Cost）：総費用（全体の費用）<br>
+      • <code>FC</code>（Fixed Cost）：固定費（生産量0でもかかるお金）<br>
+      • <code>VC</code>（Variable Cost）：可変費（個数に応じて増えるお金）</p>
+    </div>
+
+    <div class="formula-card">
+      <div class="section-title">4. 完全競争企業の利潤最大化条件</div>
+      <div class="formula-box">P = MC</div>
+      <div class="easy-explain">💡 ひとことで言うと：「売れる値段（P）」と「あと1個作るのに追加でかかるお金（MC）」が同じになるまで作ると、一番儲かる（利潤が最大になる）というルール！</div>
+      <p style="font-size: 0.85rem; margin-bottom: 0;"><strong>テストでの使いどころ：</strong><br>「利潤を最大にする生産量Qを求めなさい」と言われたら、問題文の P の数字と MC の式をイコールで結んで Q について解きます。</p>
+    </div>
+
+    <div class="formula-card">
+      <div class="section-title">5. 生産関数</div>
+      <div class="formula-box">Q = F(L, K)</div>
+      <div class="easy-explain">💡 ひとことで言うと：「何人のバイト（L）」と「何台の機械（K）」を使ったら、「何個の製品（Q）」が作れるかという工場のレシピの式！</div>
+      <p style="font-size: 0.85rem; margin-bottom: 0;"><strong>テストでの使いどころ：</strong><br>穴埋め問題で「投入（L, K）と産出（Q）の関係を表す式」と出たら、迷わず「生産関数」を選んでください。</p>
+    </div>
+  </div>
+
+  <!-- タブ4: 実践演習ドリル -->
+  <div id="tab-drill" class="tab-content">
+    <h2 style="font-size: 1.1rem; color: var(--primary);">📝 知識＆計算の特訓ドリル (全10問)</h2>
+
+    <!-- 計算問1 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-math">計算問題</span>
+      <div class="drill-q">問1. 需要式 Qd = 100 - 3P、供給式 Qs = 20 + 2P のとき、市場の均衡価格（P）と均衡数量（Q）を計算しなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('d1')">超ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="d1">
+        <strong>【答え】 均衡価格 P = 16 、均衡数量 Q = 52</strong><br><br>
+        <strong>手取り足取り解説：</strong>
+        <div class="step-box">
+          <strong>ステップ1：2つの式をイコールで結ぶ（Qd = Qs）</strong><br>
+          買いたい量と売りたい量が一緒になる場所を探すので：<br>
+          <code>100 - 3P = 20 + 2P</code>
+        </div>
+        <div class="step-box">
+          <strong>ステップ2：P を右側に、数字を左側に引越し（移項）させる</strong><br>
+          ・左にある <code>-3P</code> を右へ移動 ➔ 符号が変わって <code>+3P</code> になる！（右側は 2P + 3P = 5P）<br>
+          ・右にある <code>+20</code> を左へ移動 ➔ 符号が変わって <code>-20</code> になる！（左側は 100 - 20 = 80）<br>
+          式を整えると： <code>80 = 5P</code>
+        </div>
+        <div class="step-box">
+          <strong>ステップ3：割算して P（価格）を出す</strong><br>
+          5P = 80 なので、両方を 5 で割ると：<br>
+          <code>P = 80 ÷ 5 = 16</code> （これで均衡価格 16 が完成！）
+        </div>
+        <div class="step-box">
+          <strong>ステップ4：求めた P = 16 を元の需要式に代入して Q（数量）を出す</strong><br>
+          Qd = 100 - 3P だから、P に 16 を入れると：<br>
+          <code>Q = 100 - (3 × 16) = 100 - 48 = 52</code> （均衡数量は 52！）
+        </div>
+      </div>
+    </div>
+
+    <!-- 計算問2 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-math">計算問題</span>
+      <div class="drill-q">問2. 上の問1の市場で、政府が価格上限を P = 10 に設定した。このとき市場で発生する「不足（超過需要）」の大きさを求めなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('d2')">超ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="d2">
+        <strong>【答え】 不足の大きさ = 30</strong><br><br>
+        <strong>手取り足取り解説：</strong>
+        <div class="step-box">
+          <strong>ステップ1：P = 10 をそのまま代入する</strong><br>
+          ・買いたい量： Qd = 100 - (3 × 10) = 100 - 30 = <strong>70個</strong><br>
+          ・売りたい量： Qs = 20 + (2 × 10) = 20 + 20 = <strong>40個</strong>
+        </div>
+        <div class="step-box">
+          <strong>ステップ2：引き算して「足りない量」を計算する</strong><br>
+          70個買いたい人がいるのに、お店には40個しかありません。<br>
+          不足の大きさ ＝ 70 - 40 ＝ <strong>30個不足！</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 計算問3 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-math">計算問題</span>
+      <div class="drill-q">問3. 完全競争市場において、市場価格が P = 25、ある企業の限界費用が MC = 5Q + 5 である。この企業が一番儲かる（利潤最大）生産量 Q を求めなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('d3')">超ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="d3">
+        <strong>【答え】 生産量 Q = 4</strong><br><br>
+        <strong>手取り足取り解説：</strong>
+        <div class="step-box">
+          <strong>ステップ1：完全競争の最大ルール「P = MC」に数字を入れる</strong><br>
+          <code>25 = 5Q + 5</code>
+        </div>
+        <div class="step-box">
+          <strong>ステップ2：+5 を左側に移動（引き算にする）</strong><br>
+          25 - 5 = 5Q ➔ <code>20 = 5Q</code>
+        </div>
+        <div class="step-box">
+          <strong>ステップ3：5 で割る</strong><br>
+          <code>Q = 20 ÷ 5 = 4</code> （答え：4個作るのが一番儲かる！）
+        </div>
+      </div>
+    </div>
+
+    <!-- 計算問4 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-math">計算問題</span>
+      <div class="drill-q">問4. 工場の固定費（FC）が 200、可変費（VC）が 350 である時の総費用（TC）を計算しなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('d4')">超ていねいな解説・解答を見る</button>
+      <div class="drill-ans" id="d4">
+        <strong>【答え】 総費用 TC = 550</strong><br><br>
+        <strong>解説：</strong><br>
+        総費用 TC ＝ 固定費 FC ＋ 可変費 VC なので、そのまま足すだけ！<br>
+        <code>TC = 200 + 350 = 550</code>
+      </div>
+    </div>
+
+    <!-- 語句問5 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句・概念問題</span>
+      <div class="drill-q">問5. 経済学で「限界効用」や「限界費用」のように使われる『限界（Marginal）』という言葉は、本来どういう意味か説明しなさい。</div>
+      <button class="drill-btn" onclick="toggleDrill('d5')">解説・解答を見る</button>
+      <div class="drill-ans" id="d5">
+        <strong>【答え】 「あと1単位（1個）追加したときの変化量」という意味</strong><br><br>
+        <strong>ポイント：</strong> 日常会話の「もうギリギリで限界だ！」という意味ではありません！<br>
+        • <strong>限界効用</strong>：ジュースを「あと1本」追加で飲んだ時に増える満足度<br>
+        • <strong>限界費用</strong>：商品を「あと1個」追加で作った時にかかるお金
+      </div>
+    </div>
+
+    <!-- 語句問6 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句・概念問題</span>
+      <div class="drill-q">問6. 【ひっかけ正誤】「個人の所得（お給料）が増えたことで、旅行の需要が増えた現象は『需要量の変化』と呼ばれる。」この文章は正しいか？</div>
+      <button class="drill-btn" onclick="toggleDrill('d6')">解説・解答を見る</button>
+      <div class="drill-ans" id="d6">
+        <strong>【答え】 誤り（×） 正しくは『需要の変化』</strong><br><br>
+        <strong>ひっかけ解説：</strong><br>
+        • <strong>需要量の変化</strong>：その商品自体の「値段」が変わった時（曲線上の点移動）<br>
+        • <strong>需要の変化</strong>：お給料や好みなど「値段以外の理由」で変わった時（曲線自体のシフト）<br>
+        今回は「お給料（所得）の変化」なので、需要の変化（シフト）が正解です！
+      </div>
+    </div>
+
+    <!-- 語句問7 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句・概念問題</span>
+      <div class="drill-q">問7. 【選択問題】中古車売買において、売り手だけが欠陥を知っており、買ってみたら欠陥車ばかりだったというように『契約前に相手のタイプが隠れていること』を何というか？<br>（A: モラルハザード / B: 逆選択）</div>
+      <button class="drill-btn" onclick="toggleDrill('d7')">解説・解答を見る</button>
+      <div class="drill-ans" id="d7">
+        <strong>【答え】 B: 逆選択</strong><br><br>
+        <strong>見分け方のコツ：</strong><br>
+        • 契約『前』のタイプ隠れ（中古車や保険加入前） ➔ <strong>逆選択</strong><br>
+        • 契約『後』の行動隠れ・手抜き（保険に入ったから運転が荒くなる） ➔ <strong>モラルハザード</strong>
+      </div>
+    </div>
+
+    <!-- 語句問8 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句・概念問題</span>
+      <div class="drill-q">問8. 【選択問題】公園や道路のように「誰かが利用しても他の人の利用分が減らない性質」を何というか？<br>（A: 非競合性 / B: 非排他性）</div>
+      <button class="drill-btn" onclick="toggleDrill('d8')">解説・解答を見る</button>
+      <div class="drill-ans" id="d8">
+        <strong>【答え】 A: 非競合性</strong><br><br>
+        <strong>見分け方のコツ：</strong><br>
+        • 奪い合いにならない（自分が使っても減らない） ➔ <strong>非競合性</strong><br>
+        • お金を払わないタダ乗り（フリーライダー）を排除できない ➔ <strong>非排他性</strong>
+      </div>
+    </div>
+
+    <!-- 語句問9 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句・概念問題</span>
+      <div class="drill-q">問9. 工場の煙など、市場取引を通さずに第三者に迷惑や損害を与える現象（負の外部性）が発生したとき、市場に任せておくと生産量はどうなってしまうか？</div>
+      <button class="drill-btn" onclick="toggleDrill('d9')">解説・解答を見る</button>
+      <div class="drill-ans" id="d9">
+        <strong>【答え】 過大供給（作りすぎ）になる</strong><br><br>
+        <strong>解説：</strong> 企業は近隣住民の迷惑費用（社会的費用）を無視して自分たちの儲けだけで作ってしまうため、社会にとって適切な量よりも「作りすぎ」の状態になってしまいます。
+      </div>
+    </div>
+
+    <!-- 語句問10 -->
+    <div class="drill-card">
+      <span class="drill-tag tag-word">語句・概念問題</span>
+      <div class="drill-q">問10. 【記述対策】完全競争市場の企業は自ら価格を決めることができず、市場で決まった価格を受け入れるしかない。このような市場の主体を何と呼ぶか？</div>
+      <button class="drill-btn" onclick="toggleDrill('d10')">解説・解答を見る</button>
+      <div class="drill-ans" id="d10">
+        <strong>【答え】 価格受容者（またはプライステーカー）</strong><br><br>
+        <strong>解説：</strong> 穴埋め問題で「価格を所与とする」「自ら価格を設定できない」というキーワードが出たら、この「価格受容者」を書けば満点です。
+      </div>
+    </div>
+  </div>
+
+  <!-- タブ5: ひっかけ＆記述テンプレート -->
+  <div id="tab-trap" class="tab-content">
+    <h2 style="font-size: 1.1rem; color: var(--danger);">⚠️ テストで狙われる！すり替えひっかけパターン</h2>
+    
+    <div class="section-card" style="border-left: 4px solid var(--danger);">
+      <div style="color: var(--danger); font-weight: bold;">① 需要量の変化 vs 需要の変化</div>
+      <p style="font-size: 0.85rem; margin: 4px 0;"><strong>【×引っ掛け】</strong> 「その商品の価格が下がったので需要曲線が右にシフトした」<br>
+      <strong>【〇正しい知識】</strong> 価格変化は「曲線上の点移動（需要量の変化）」。シフトするのは「所得や好み」が変わった時！</p>
+    </div>
+
+    <div class="section-card" style="border-left: 4px solid var(--danger);">
+      <div style="color: var(--danger); font-weight: bold;">② 価格上限政策と市場の影響</div>
+      <p style="font-size: 0.85rem; margin: 4px 0;"><strong>【×引っ掛け】</strong> 「政府が価格上限を設定すると、市場に余剰（売れ残り）が生じる」<br>
+      <strong>【〇正しい知識】</strong> 価格が安く抑えられると買いたい人が殺到するため「不足（超過需要）」が発生する！</p>
+    </div>
+
+    <h2 style="font-size: 1.1rem; color: var(--primary); margin-top: 24px;">✍️ 記述問題のそのまま使える決定版テンプレ</h2>
+
     <div class="section-card">
-      <div class="section-title">🧮 計算問題の基本手順</div>
-      <p style="font-size: 0.9rem; line-height: 1.6;">
-        1. 均衡（$Q_d = Q_s$）を立てて方程式を解き、$p$（均衡価格）を求める。<br>
-        2. 求めた $p$ を代入して $Q$（均衡数量）を計算する。<br>
-        3. 価格上限（例: $p=15$）が与えられたら、直接 $Q_d$ と $Q_s$ に代入して引き算（$Q_d - Q_s$）で不足分（超過需要）を出す。
-      </p>
+      <div class="section-title">型1：完全競争と独占の比較</div>
+      <p style="font-size: 0.85rem; line-height: 1.6; margin: 0;">完全競争では、企業は価格受容者として行動するため、価格は低く、生産量は多くなりやすい。一方、独占では1社が価格に影響を与えられるため、価格は高く、生産量は少なくなりやすい。その結果、独占では取引量が減り、死荷重が発生することがある。</p>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">型2：市場の失敗（外部性）</div>
+      <p style="font-size: 0.85rem; line-height: 1.6; margin: 0;">市場の失敗とは、市場に任せるだけでは効率的な資源配分が実現しない状態である。例として外部性では、工場の排煙のように第三者への損害が価格に反映されない場合がある。そのため、企業が社会的費用を十分に考慮せず、生産量が多すぎる状態が生じる。</p>
     </div>
   </div>
 </div>
 
 <script>
-// 全38用語・合図・意味 データセット
+// 全38用語データセット
 const data = [
   // 1. 需要・供給・市場均衡
   { term: "需要法則", keyword: "「価格が下がると需要量が増える」", meaning: "価格と需要量が逆方向に動く基本的な法則。", cat: "需要・供給" },
@@ -280,22 +435,17 @@ const data = [
   { term: "モラルハザード", keyword: "「契約後」「行動が隠れている・手抜き」", meaning: "契約を結んだ安心感から、注意を怠ったり手抜き行動をとってしまう現象。", cat: "市場の失敗" }
 ];
 
-// テーブル描画
 function renderTable(items) {
   const tbody = document.getElementById('table-body');
   tbody.innerHTML = items.map(i => `
     <tr>
-      <td>
-        <strong>${i.term}</strong><br>
-        <span class="badge">${i.cat}</span>
-      </td>
+      <td><strong>${i.term}</strong><br><span class="badge">${i.cat}</span></td>
       <td><span class="keyword-highlight">${i.keyword}</span></td>
       <td>${i.meaning}</td>
     </tr>
   `).join('');
 }
 
-// 検索フィルター
 function filterTable() {
   const query = document.getElementById('search').value.toLowerCase();
   const filtered = data.filter(i => 
@@ -306,7 +456,6 @@ function filterTable() {
   renderTable(filtered);
 }
 
-// タブ切り替え
 function switchTab(tabName, evt) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
@@ -315,13 +464,12 @@ function switchTab(tabName, evt) {
   document.getElementById(`tab-${tabName}`).classList.add('active');
 }
 
-// 暗記カード
 let cardIdx = 0;
 let isAnswerShown = false;
 
 function updateCard() {
   const item = data[cardIdx];
-  document.getElementById('card-cat').innerText = `【${item.cat}】 この合図が出たら用語は何？ (${cardIdx + 1}/${data.length})`;
+  document.getElementById('card-cat').innerText = `【${item.cat}】 合図から用語を当てる (${cardIdx + 1}/${data.length})`;
   document.getElementById('card-q').innerText = item.keyword;
   document.getElementById('card-term').innerText = item.term;
   document.getElementById('card-meaning').innerText = item.meaning;
@@ -341,17 +489,14 @@ function toggleCard() {
   }
 }
 
-function nextCard() {
-  cardIdx = (cardIdx + 1) % data.length;
-  updateCard();
+function nextCard() { cardIdx = (cardIdx + 1) % data.length; updateCard(); }
+function prevCard() { cardIdx = (cardIdx - 1 + data.length) % data.length; updateCard(); }
+
+function toggleDrill(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
 }
 
-function prevCard() {
-  cardIdx = (cardIdx - 1 + data.length) % data.length;
-  updateCard();
-}
-
-// 初期化
 renderTable(data);
 updateCard();
 </script>
