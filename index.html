@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ミクロ経済学基礎 完全攻略アプリ</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --accent: #f59e0b;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.4rem;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    /* 検索バー */
+    .search-box {
+      width: 100%;
+      padding: 12px;
+      box-sizing: border-box;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    /* テーブルスタイル */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card-bg);
+      min-width: 600px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    th {
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: bold;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      background: #dbeafe;
+      color: var(--primary);
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.75rem;
+      margin-top: 4px;
+    }
+    .keyword-highlight {
+      color: #d97706;
+      font-weight: bold;
+      background: #fef3c7;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    /* 暗記カードスタイル */
+    .card-container {
+      perspective: 1000px;
+      margin-bottom: 16px;
+    }
+    .flashcard {
+      background: var(--card-bg);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      transition: transform 0.1s;
+    }
+    .flashcard:active { transform: scale(0.99); }
+    .card-label { font-size: 0.85rem; color: #64748b; margin-bottom: 12px; }
+    .card-keyword { font-size: 1.2rem; font-weight: bold; color: #d97706; background: #fef3c7; padding: 6px 12px; border-radius: 6px; display: inline-block; }
+    .card-ans { display: none; margin-top: 16px; }
+    .card-term { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+    .card-meaning { font-size: 0.95rem; color: #334155; }
+    
+    .nav-btns { display: flex; gap: 10px; }
+    .nav-btn {
+      flex: 1;
+      padding: 12px;
+      background: #64748b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* 記述・計算 */
+    .section-card {
+      background: var(--card-bg);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .section-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📘 ミクロ経済学基礎 試験対策ナビ（全38用語）</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('list', event)">全単語・合図一覧</button>
+    <button class="tab-btn" onclick="switchTab('card', event)">暗記カード</button>
+    <button class="tab-btn" onclick="switchTab('text', event)">記述・計算対策</button>
+  </div>
+
+  <!-- タブ1: 単語一覧 -->
+  <div id="tab-list" class="tab-content active">
+    <input type="text" id="search" class="search-box" placeholder="単語・合図・意味からリアルタイム検索..." oninput="filterTable()">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 25%;">単語</th>
+            <th style="width: 35%;">テストでの合図・キーワード</th>
+            <th style="width: 40%;">本来の意味・解説</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- タブ2: 暗記カード -->
+  <div id="tab-card" class="tab-content">
+    <div class="card-container">
+      <div class="flashcard" onclick="toggleCard()">
+        <div class="card-label" id="card-cat">問題</div>
+        <div class="card-keyword" id="card-q">テストの合図</div>
+        <div class="card-ans" id="card-a">
+          <div class="card-term" id="card-term">単語名</div>
+          <div class="card-meaning" id="card-meaning">意味の解説</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; color: #64748b; font-size: 0.85rem; margin-bottom: 12px;">※カードをタップすると【単語名】と【意味】が表示されます</div>
+    <div class="nav-btns">
+      <button class="nav-btn" onclick="prevCard()">前へ</button>
+      <button class="nav-btn" onclick="nextCard()" style="background: var(--primary);">次へ</button>
+    </div>
+  </div>
+
+  <!-- タブ3: 記述・計算 -->
+  <div id="tab-text" class="tab-content">
+    <div class="section-card">
+      <div class="section-title">✍️ 記述の型1：完全競争と独占（対比）</div>
+      <p style="font-size: 0.9rem; line-height: 1.6;">完全競争では、企業は価格受容者として行動するため、価格は低く、生産量は多くなりやすい。一方、独占では1社が価格に影響を与えられるため、価格は高く、生産量は少なくなりやすい。その結果、独占では取引量が減り、死荷重が発生することがある。</p>
+    </div>
+    <div class="section-card">
+      <div class="section-title">✍️ 記述の型2：市場の失敗（外部性）</div>
+      <p style="font-size: 0.9rem; line-height: 1.6;">市場の失敗とは、市場に任せるだけでは効率的な資源配分が実現しない状態である。例として外部性では、工場の排煙のように第三者への損害が価格に反映されない場合がある。そのため、企業が社会的費用を十分に考慮せず、生産量が多すぎる状態が生じる。</p>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🧮 計算問題の基本手順</div>
+      <p style="font-size: 0.9rem; line-height: 1.6;">
+        1. 均衡（$Q_d = Q_s$）を立てて方程式を解き、$p$（均衡価格）を求める。<br>
+        2. 求めた $p$ を代入して $Q$（均衡数量）を計算する。<br>
+        3. 価格上限（例: $p=15$）が与えられたら、直接 $Q_d$ と $Q_s$ に代入して引き算（$Q_d - Q_s$）で不足分（超過需要）を出す。
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// 全38用語・合図・意味 データセット
+const data = [
+  // 1. 需要・供給・市場均衡
+  { term: "需要法則", keyword: "「価格が下がると需要量が増える」", meaning: "価格と需要量が逆方向に動く基本的な法則。", cat: "需要・供給" },
+  { term: "需要量", keyword: "「ある価格のもとで買いたい数量」", meaning: "特定価格の時に消費者が購入したいと思う量。", cat: "需要・供給" },
+  { term: "需要量の変化", keyword: "「曲線上の移動」「その財の価格が変化」", meaning: "その商品自身の価格が変わることで、同曲線上で点移動すること。", cat: "需要・供給" },
+  { term: "需要の変化", keyword: "「曲線のシフト」「価格以外の要因」", meaning: "所得・好み・関連財の価格など、価格以外の影響で曲線自体が移動すること。", cat: "需要・供給" },
+  { term: "市場均衡", keyword: "「需要量と供給量の一致」「Qd = Qs」", meaning: "買いたい量と売りたい量がちょうど釣り合っている状態。", cat: "需要・供給" },
+  { term: "超過需要（不足）", keyword: "「Qd > Qs」「価格上昇圧力」", meaning: "価格が低すぎて買いたい人が殺到し、商品が足りない状態。", cat: "需要・供給" },
+  { term: "超過供給（余剰）", keyword: "「Qs > Qd」「価格下落圧力」", meaning: "価格が高すぎて売れ残りが発生している状態。", cat: "需要・供給" },
+  { term: "価格上限", keyword: "「均衡価格より低い上限」「不足を生む」", meaning: "政府がそれ以上の高値を禁止する政策。価格が抑えられて不足が発生する。", cat: "需要・供給" },
+
+  // 2. 消費者理論
+  { term: "選好", keyword: "「どの財の組み合わせを好むか」", meaning: "消費者の「好み」や「どちらをより好きか」という関係。", cat: "消費者理論" },
+  { term: "効用関数", keyword: "「満足度を数値で表す」", meaning: "消費者の満足度（効用）を数値として計算できるようにした関数。", cat: "消費者理論" },
+  { term: "無差別曲線", keyword: "「同じ満足（効用）を結ぶ」", meaning: "同じ満足度を与える2つの財の組み合わせを結んだ右下がりの曲線。", cat: "消費者理論" },
+  { term: "限界効用", keyword: "「1単位追加で増える効用」", meaning: "財をあと1個追加で消費したときに得られる「追加分の満足度」。", cat: "消費者理論" },
+  { term: "代替効果", keyword: "「相対価格の変化」「安くなった財へ置き換える」", meaning: "価格が下がった財が他の財より相対的に安くなったため、買い増す効果。", cat: "消費者理論" },
+  { term: "所得効果", keyword: "「実質所得の変化」「買える量が増える」", meaning: "価格下落により実質的なお小遣いが増えた感覚になり、消費が変わる効果。", cat: "消費者理論" },
+  { term: "スルツキー分解", keyword: "「価格変化を代替効果と所得効果に分ける」", meaning: "価格変化が需要に与える影響を2つの異なる効果に分解して分析する手法。", cat: "消費者理論" },
+
+  // 3. 企業理論・費用
+  { term: "生産関数", keyword: "「投入と産出の関係」「Q = F(L, K)」", meaning: "労働や資本（投入）からどれだけの生産物（産出）が作れるかを示す式。", cat: "企業・費用" },
+  { term: "固定費 (FC)", keyword: "「生産量ゼロでもかかる」「設備費・家賃」", meaning: "製品を1個も作らなくても固定で発生する費用。", cat: "企業・費用" },
+  { term: "可変費 (VC)", keyword: "「生産量に応じて変わる」「材料費・時給」", meaning: "生産量を増やすほど比例して増えていく費用。", cat: "企業・費用" },
+  { term: "総費用 (TC)", keyword: "「固定費 FC ＋ 可変費 VC」", meaning: "生産にかかるすべての費用の合計。", cat: "企業・費用" },
+  { term: "限界費用 (MC)", keyword: "「1単位追加で生産したときの追加費用」", meaning: "製品をあと1個追加で作るためにかかる「追加の費用」。", cat: "企業・費用" },
+  { term: "価格受容者", keyword: "「価格を所与とする」「自分で価格を変えられない」", meaning: "市場価格に影響を与えられず、与えられた価格に従う主体（プライステーカー）。", cat: "企業・費用" },
+  { term: "長期均衡", keyword: "「参入・退出」「経済利潤がゼロへ」", meaning: "企業が自由に出入りした結果、全員が得も損も失わない（利潤ゼロ）状態。", cat: "企業・費用" },
+
+  // 4. 市場構造・余剰分析
+  { term: "完全競争", keyword: "「多数の企業」「価格受容者」「効率的」", meaning: "無数の企業が競い、全員が価格受容者として振る舞う理想的な市場構造。", cat: "市場構造" },
+  { term: "独占", keyword: "「1社が支配」「高価格・少生産」「死荷重」", meaning: "市場に1社しか存在せず、自分で自由な価格設定ができる市場構造。", cat: "市場構造" },
+  { term: "寡占", keyword: "「少数企業」「相手の行動を考慮」", meaning: "数社の企業がシェアを分け合い、ライバルの顔色を見て動く市場（携帯・自動車など）。", cat: "市場構造" },
+  { term: "死荷重", keyword: "「厚生の損失」「取引量の減少」", meaning: "独占などで効率的な取引量が減ったことで、社会全体で失われる便益の損。", cat: "市場構造" },
+  { term: "消費者余剰", keyword: "「需要曲線の下、価格の上」", meaning: "消費者が『払ってもいい』と思った額と、実際に払った額の差額（お得感）。", cat: "市場構造" },
+  { term: "生産者余剰", keyword: "「価格の下、供給曲線の上」", meaning: "生産者が『売ってもいい』と思った額と、実際に売れた額の差額（儲け）。", cat: "市場構造" },
+  { term: "部分均衡", keyword: "「1つの市場に注目する」", meaning: "他の市場への影響を無視し、特定の財の市場だけを切り取って分析すること。", cat: "市場構造" },
+  { term: "一般均衡", keyword: "「複数の市場」「同時に決まる」", meaning: "財市場、労働市場などすべての市場が互いに及ぼし合う影響を同時に考えること。", cat: "市場構造" },
+
+  // 5. 市場の失敗
+  { term: "市場の失敗", keyword: "「市場メカニズムだけでは効率的にならない」", meaning: "市場に放置しておくだけでは、最適な資源配分が達成できない状態のこと。", cat: "市場の失敗" },
+  { term: "外部性", keyword: "「市場取引を通さずに影響」「公害・排煙」", meaning: "売買契約の外側で、第三者に損害（負の外部性）や良い影響（正の外部性）を与えること。", cat: "市場の失敗" },
+  { term: "公共財", keyword: "「非競合性・非排他性」「フリーライダー」「過小供給」", meaning: "みんなで同時に使えてタダ乗りも防げないため、民間に任せると不足する財。", cat: "市場の失敗" },
+  { term: "非競合性", keyword: "「使っても他の人が使える量が減らない」", meaning: "自分が消費しても、他人の消費できる量が減らない性質（街灯・国防など）。", cat: "市場の失敗" },
+  { term: "非排他性", keyword: "「お金を払わない人を利用から排除できない」", meaning: "対価を支払わない人を排除することが困難な性質（フリーライダーの原因）。", cat: "市場の失敗" },
+  { term: "情報の非対称性", keyword: "「売り手と買い手の情報差」", meaning: "取引の当事者間で、持っている情報の質や量に偏りがある状態。", cat: "市場の失敗" },
+  { term: "逆選択", keyword: "「契約前」「タイプが隠れている」", meaning: "契約を結ぶ前に相手の品質やリスクが判別できず、悪いものが残ってしまう現象。", cat: "市場の失敗" },
+  { term: "モラルハザード", keyword: "「契約後」「行動が隠れている・手抜き」", meaning: "契約を結んだ安心感から、注意を怠ったり手抜き行動をとってしまう現象。", cat: "市場の失敗" }
+];
+
+// テーブル描画
+function renderTable(items) {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = items.map(i => `
+    <tr>
+      <td>
+        <strong>${i.term}</strong><br>
+        <span class="badge">${i.cat}</span>
+      </td>
+      <td><span class="keyword-highlight">${i.keyword}</span></td>
+      <td>${i.meaning}</td>
+    </tr>
+  `).join('');
+}
+
+// 検索フィルター
+function filterTable() {
+  const query = document.getElementById('search').value.toLowerCase();
+  const filtered = data.filter(i => 
+    i.term.toLowerCase().includes(query) || 
+    i.keyword.toLowerCase().includes(query) ||
+    i.meaning.toLowerCase().includes(query)
+  );
+  renderTable(filtered);
+}
+
+// タブ切り替え
+function switchTab(tabName, evt) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  
+  evt.target.classList.add('active');
+  document.getElementById(`tab-${tabName}`).classList.add('active');
+}
+
+// 暗記カード
+let cardIdx = 0;
+let isAnswerShown = false;
+
+function updateCard() {
+  const item = data[cardIdx];
+  document.getElementById('card-cat').innerText = `【${item.cat}】 この合図が出たら用語は何？ (${cardIdx + 1}/${data.length})`;
+  document.getElementById('card-q').innerText = item.keyword;
+  document.getElementById('card-term').innerText = item.term;
+  document.getElementById('card-meaning').innerText = item.meaning;
+  
+  document.getElementById('card-q').style.display = 'inline-block';
+  document.getElementById('card-a').style.display = 'none';
+  isAnswerShown = false;
+}
+
+function toggleCard() {
+  if (!isAnswerShown) {
+    document.getElementById('card-a').style.display = 'block';
+    isAnswerShown = true;
+  } else {
+    document.getElementById('card-a').style.display = 'none';
+    isAnswerShown = false;
+  }
+}
+
+function nextCard() {
+  cardIdx = (cardIdx + 1) % data.length;
+  updateCard();
+}
+
+function prevCard() {
+  cardIdx = (cardIdx - 1 + data.length) % data.length;
+  updateCard();
+}
+
+// 初期化
+renderTable(data);
+updateCard();
+</script>
+</body>
+</html>
